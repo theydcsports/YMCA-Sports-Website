@@ -77,32 +77,43 @@
         .sub-nav button.active { color: var(--y-blue); border-bottom: 4px solid var(--y-blue); margin-bottom: -1px; }
 
         /* Container & Content */
-        .container { max-width: 1000px; margin: 30px auto; background: white; padding: 40px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .container { 
+            max-width: 1000px; 
+            margin: 30px auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 4px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            text-align: center;
+        }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
         .resource-card, .schedule-card { 
             background: #fcfcfc; 
-            border-left: 6px solid var(--y-yellow); 
+            border-top: 6px solid var(--y-yellow); 
             padding: 24px; 
             margin-bottom: 20px; 
-            border-top: 1px solid #eee;
+            border-left: 1px solid #eee;
             border-right: 1px solid #eee;
             border-bottom: 1px solid #eee;
             border-radius: 4px;
+            text-align: center;
         }
         
-        h2 { color: var(--y-blue); text-transform: uppercase; border-bottom: 2px solid #EEE; padding-bottom: 15px; margin-top: 0; font-size: 22px; }
-        h3 { color: var(--y-black); margin-top: 0; }
+        h2 { color: var(--y-blue); text-transform: uppercase; border-bottom: 2px solid #EEE; padding-bottom: 15px; margin-top: 0; font-size: 22px; text-align: center; }
+        h3 { color: var(--y-black); margin-top: 0; text-align: center; }
         
         table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #eee; }
+        th, td { text-align: center; padding: 15px; border-bottom: 1px solid #eee; }
         th { background: #f8f8f8; color: var(--y-blue); text-transform: uppercase; font-size: 13px; }
 
-        /* Centering for Roster/Coaches Table */
-        #roster-section table th, 
-        #roster-section table td { 
-            text-align: center; 
+        /* Centering for Bullet Lists */
+        .container ul:not(.drill-list) {
+            list-style-position: inside;
+            padding: 0;
+            margin: 10px auto 0 auto;
+            text-align: center;
         }
 
         .roster-tabs { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
@@ -138,12 +149,12 @@
         }
 
         /* Drills List Styling */
-        .drill-list { list-style: none; padding: 0; margin: 0; }
+        .drill-list { list-style: none; padding: 0; margin: 0; text-align: center; }
         .drill-list li { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #eee; }
         .drill-list li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
         .drill-list a { color: var(--y-blue); font-weight: bold; text-decoration: none; }
         .drill-list a:hover { text-decoration: underline; }
-        .drill-list p { margin: 5px 0 0 0; font-size: 14px; color: #555; }
+        .drill-list p { margin: 5px auto 0 auto; font-size: 14px; color: #555; max-width: 750px; }
     </style>
 </head>
 <body>
@@ -181,8 +192,8 @@
                 <div class="schedule-box">
                     <p>Click the blue button below to fill out the end of season survey.</p>
                     <a href="https://docs.google.com/forms/d/1GVnNUmY2rh3WT_An_sKuSOBu9TIBSoQ4sSjmQ-pdHMw/edit" target="_blank" class="btn-link">Fill Out Survey</a>
-                </div> -->
-            </div>
+                </div>
+            </div> -->
 
             <div class="schedule-card">
                 <h2 id="game-schedule-title">Soccer Game Schedule</h2>
@@ -304,264 +315,3 @@
         } else if (userInput !== null) {
             alert("Incorrect password. Access denied.");
         }
-    }
-
-    const rosterData = {
-        soccer: {
-            level1: [
-                { name: "Sr Yellow", coach: "Clinton Geier", players: "14 Players", url: "Sr Yellow.pdf?v=2", pass: "SrYellow26" },
-                { name: "Sr Red", coach: "Martin Hernandez", players: "14 Players", url: "Sr Red.pdf?v=2", pass: "SrRed26" },
-                { name: "Sr Green", coach: "Dale Schmidt, Beth Carnes, and Gina Green", players: "14 Players", url: "Sr Green.pdf?v=3", pass: "SrGreen26" }
-            ],
-            level2: [
-                { name: "Jr Green", coach: "Dan Raley and Royce Austin", players: "12 Players", url: "Jr Green.pdf?v=2", pass: "JrGreen26" },
-                { name: "Jr Blue", coach: "Alyssa Lentscher, Travis Rayala, and Adam Kidd", players: "15 Players", url: "Jr Blue.pdf?v=2", pass: "JrBlue26" },
-                { name: "Jr Red", coach: "John Petrie, Candy Tuler, and Clinton Geier", players: "10 Players", url: "Jr Red.pdf?v=2", pass: "JrRed26" },
-                { name: "Jr White", coach: "Larry Lajewski", players: "11 Players", url: "Jr White.pdf?v=3", pass: "JrWhite26" },
-                { name: "Jr Purple", coach: "Erika Vroom and James Haas", players: "12 Players", url: "Jr Purple.pdf?v=2", pass: "JrPurple26" },
-                { name: "Jr Black", coach: "David Walter Jr. and Cris Olson", players: "10 Players", url: "Jr Black.pdf?v=2", pass: "JrBlack26" }
-            ],
-            level3: [
-                { name: "Mini Red", coach: "Adam Kidd and Lindsey Propst", players: "13 Players", url: "Mini Red.pdf?v=2", pass: "MiniRed26" },
-                { name: "Mini Yellow", coach: "Coby Curkeet", players: "10 Players", url: "Mini Yellow.pdf?v=2", pass: "YellowEagles26" },
-                { name: "Mini Green", coach: "Hannah Fahrenbruch and Lukas Witek", players: "10 Players", url: "Mini Green.pdf?v=3", pass: "MiniGreen26" },
-                { name: "Mini Orange", coach: "Stephen Curry", players: "9 Players", url: "Mini Orange.pdf?v=3", pass: "MiniOrange26" },
-                { name: "Mini Blue", coach: "John Henry IV", players: "8 Players", url: "Mini Blue.pdf?v=2", pass: "MiniBlue26" },
-                { name: "Mini White", coach: "Aaron Teson", players: "9 Players", url: "Mini White.pdf?v=2", pass: "MiniWhite26" } 
-            ]
-        },
-        hoops: {
-            level1: [
-                { name: "Sr Yellow", coach: "", players: "12 Players", url: "Snr Yellow.pdf?v=2", pass: "SrYellow27" },
-                { name: "Sr Red", coach: "", players: "12 Players", url: "Snr Red.pdf?v=2", pass: "SrRed27" },
-                { name: "Sr Blue", coach: "", players: "12 Players", url: "Snr Blue.pdf?v=2", pass: "SrBlue27" }, 
-                { name: "Sr Green", coach: "", players: "12 Players", url: "Snr Green.pdf?v=2", pass: "SrGreen27" }
-            ],
-            level2: [
-                { name: "Jr Green", coach: "", players: "10 Players", url: "Jnr Green.pdf?v=2", pass: "JrGreen27" },
-                { name: "Jr White", coach: "", players: "10 Players", url: "Jnr White.pdf?v=2", pass: "JrWhite27" },
-                { name: "Jr Yellow", coach: "", players: "10 Players", url: "Jnr Yellow.pdf?v=2", pass: "JrYellow27" },
-                { name: "Jr Red", coach: "", players: "10 Players", url: "Jnr Red.pdf?v=2", pass: "JrRed27" },
-                { name: "Jr Blue", coach: "", players: "10 Players", url: "Jnr Blue.pdf?v=2", pass: "JrBlue27" },
-                { name: "Jr Black", coach: "", players: "10 Players", url: "Jnr Black.pdf?v=2", pass: "JrBlack27" },
-                { name: "Jr Purple", coach: "", players: "10 Players", url: "Jnr Purple.pdf?v=2", pass: "JrPurple27" },
-                { name: "Jr Orange", coach: "", players: "10 Players", url: "Jnr Orange.pdf?v=2", pass: "JrOrange27" }
-            ],
-            level3: [
-                { name: "Mini Red", coach: "", players: "10 Players", url: "M Red.pdf?v=2", pass: "MRed26" },
-                { name: "Mini Yellow", coach: "", players: "10 Players", url: "M Yellow.pdf?v=2", pass: "MYellow26" },
-                { name: "Mini Green", coach: "", players: "10 Players", url: "M Green.pdf?v=2", pass: "MGreen26" },
-                { name: "Mini Purple", coach: "", players: "10 Players", url: "M Purple.pdf?v=2", pass: "MPurple26" },
-                { name: "Mini Blue", coach: "", players: "10 Players", url: "M Blue.pdf?v=2", pass: "MBlue26" },
-                { name: "Mini Pink", coach: "", players: "10 Players", url: "M Pink.pdf?v=2", pass: "MPink26" }
-            ]
-        },
-        jayme: {
-            classes: [
-                { name: "Volleyball", coach: "Jayme Roll", detail: "Gymnasium" },
-                { name: "Teen Classes", coach: "Jayme Roll", detail: "Gymnasium" },
-                { name: "Balls of Fun", coach: "Jayme Roll", detail: "Gymnasium" },
-                { name: "Tee Ball", coach: "Jayme Roll", detail: "Baseball Field" }
-            ]
-        },
-        adultSports: {
-            leagues: [
-                { name: "Adult Hoops", coach: "League Captains", players: "6 Teams", url: "AdultSports/BasketballRosters.pdf", pass: "AdultHoops26" }
-            ]
-        }
-    };
-
-    const coachResources = {
-        soccer: {
-            title: "Youth Soccer Coaching Resources",
-            links: [
-                { name: "SoccerXpert", url: "https://www.soccerxpert.com/", desc: "Free, easily printable beginner drills and full session plans organized strictly by age brackets (U6, U8, U10, U12)." },
-                { name: "SoccerDrive", url: "https://www.soccerdrive.com/soccer-drills", desc: "Excellent resource featuring 3D animated diagrams and short video clips to help visualize spacing and drill structures." },
-                { name: "MOJO Sports", url: "https://www.mojo.sport/coachs-corner/how-to-coach-soccer/", desc: "High-quality, bite-sized instructional videos that turn fundamental development into engaging games for younger skill groups." }
-            ]
-        },
-        hoops: {
-            title: "Youth Basketball Coaching Resources",
-            links: [
-                { name: "Breakthrough Basketball", url: "https://www.breakthroughbasketball.com/drills/basketballdrills.html", desc: "Hundreds of free youth drills broken down by fundamental skills (footwork, ball-handling, passing) with step-by-step diagrams." },
-                { name: "Coaches Clipboard", url: "https://www.coachesclipboard.net/YouthBasketballDrills.html", desc: "An incredible foundational directory explicitly tailoring instructional concepts, plays, and simple skills to coaches of absolute beginners." },
-                { name: "Jr. NBA Coach Development", url: "https://jr.nba.com/category/basketball-skills-and-drills/", desc: "Comprehensive instructional toolsets complete with complete, practice-ready layout guides built to keep young kids active and engaged." }
-            ]
-        }
-    };
-
-    let currentSport = 'soccer';
-    let currentCategory = 'in-town';
-
-    function generateTableRow(item) {
-        if (currentCategory === 'jayme') {
-            return `<tr><td>${item.name}</td><td>${item.coach}</td><td>${item.detail}</td></tr>`;
-        }
-        return `<tr>
-            <td><button onclick="verifyAccess('${item.url}', '${item.pass}')" class="team-link">${item.name}</button></td>
-            <td>${item.coach}</td>
-            <td>${item.players}</td>
-        </tr>`;
-    }
-
-    function updateDrillSection(sport) {
-        const titleElement = document.getElementById('drill-section-title');
-        const listElement = document.getElementById('drill-list');
-        
-        if (coachResources[sport]) {
-            titleElement.innerText = coachResources[sport].title;
-            listElement.innerHTML = coachResources[sport].links.map(link => `
-                <li>
-                    <a href="${link.url}" target="_blank">${link.name}</a>
-                    <p>${link.desc}</p>
-                </li>
-            `).join('');
-        }
-    }
-
-    function showCategory(category) {
-        currentCategory = category;
-        document.getElementById('btn-in-town').classList.toggle('active', category === 'in-town');
-        document.getElementById('btn-jayme').classList.toggle('active', category === 'jayme');
-        document.getElementById('btn-adult-sports').classList.toggle('active', category === 'adult-sports');
-        document.getElementById('btn-gym-schedule').classList.toggle('active', category === 'gym-schedule');
-
-        const sportSelector = document.getElementById('sport-selector');
-        const subNavBar = document.getElementById('sub-nav-bar');
-        const youthSchedules = document.getElementById('youth-schedules');
-        const jaymeInfo = document.getElementById('jayme-info');
-        const adultInfo = document.getElementById('adult-info');
-        const gymScheduleInfo = document.getElementById('gym-schedule-info');
-        const drillSection = document.getElementById('drill-section');
-        const rosterHeader = document.getElementById('roster-header-text');
-        const picBtn = document.getElementById('tab-picture-btn');
-        const thRow = document.getElementById('roster-th-row');
-
-        // Reset visibility defaults
-        subNavBar.style.display = 'flex';
-        gymScheduleInfo.style.display = 'none';
-
-        if (category === 'in-town') {
-            sportSelector.style.display = 'flex';
-            youthSchedules.style.display = 'block';
-            jaymeInfo.style.display = 'none';
-            adultInfo.style.display = 'none';
-            drillSection.style.display = 'block';
-            picBtn.style.display = 'inline-block';
-            document.getElementById('tab-roster-text').innerText = "Coaches Corner / Rosters";
-            rosterHeader.innerText = "Team Rosters";
-            thRow.innerHTML = "<th>Team/Roster</th><th>Coaches</th><th>Number of Players</th>";
-            showSport(currentSport);
-        } else if (category === 'jayme') {
-            sportSelector.style.display = 'none';
-            youthSchedules.style.display = 'none';
-            jaymeInfo.style.display = 'block';
-            adultInfo.style.display = 'none';
-            drillSection.style.display = 'none';
-            picBtn.style.display = 'none';
-            document.getElementById('tab-roster-text').innerText = "Class Rosters";
-            rosterHeader.innerText = "Classes and Rosters";
-            thRow.innerHTML = "<th>Class Name</th><th>Instructor</th><th>Location Detail</th>";
-            const html = rosterData.jayme.classes.map(item => generateTableRow(item)).join('');
-            document.getElementById('roster-body').innerHTML = html;
-            document.querySelector('.roster-tabs').style.display = 'none';
-            showTab('schedule');
-        } else if (category === 'adult-sports') {
-            sportSelector.style.display = 'none';
-            youthSchedules.style.display = 'none';
-            jaymeInfo.style.display = 'none';
-            adultInfo.style.display = 'block';
-            drillSection.style.display = 'none';
-            picBtn.style.display = 'none';
-            document.getElementById('tab-roster-text').innerText = "League Rosters";
-            rosterHeader.innerText = "Divisions & Captains";
-            thRow.innerHTML = "<th>League/Roster</th><th>Management</th><th>Scale/Teams</th>";
-            const html = rosterData.adultSports.leagues.map(item => generateTableRow(item)).join('');
-            document.getElementById('roster-body').innerHTML = html;
-            document.querySelector('.roster-tabs').style.display = 'none';
-            showTab('schedule');
-        } else if (category === 'gym-schedule') {
-            sportSelector.style.display = 'none';
-            subNavBar.style.display = 'none';
-            youthSchedules.style.display = 'none';
-            jaymeInfo.style.display = 'none';
-            adultInfo.style.display = 'none';
-            gymScheduleInfo.style.display = 'block';
-            showTab('schedule');
-        }
-    }
-
-    function showSport(sport) {
-        currentSport = sport;
-        document.querySelector('.roster-tabs').style.display = 'flex';
-        document.getElementById('btn-soccer').classList.toggle('active', sport === 'soccer');
-        document.getElementById('btn-hoops').classList.toggle('active', sport === 'hoops');
-
-        const gameTitle = document.getElementById('game-schedule-title');
-        const gameDlLink = document.getElementById('game-download-link');
-        const practiceCard = document.getElementById('practice-card');
-        const practiceTitle = document.getElementById('practice-schedule-title');
-        const practiceDlLink = document.getElementById('practice-download-link');
-        const layoutCard = document.getElementById('layout-card');
-        const layoutTitle = document.getElementById('layout-schedule-title');
-        const layoutDlLink = document.getElementById('layout-download-link');
-        
-        const btn1 = document.getElementById('btn-level-1');
-        const btn2 = document.getElementById('btn-level-2');
-        const btn3 = document.getElementById('btn-level-3');
-        
-        if (sport === 'soccer') {
-            gameTitle.innerText = "Soccer Game Schedule";
-            gameDlLink.setAttribute('href', 'Game%20Schedule%20-%20Fall%202026.pdf');
-            
-            practiceCard.style.display = "block";
-            practiceTitle.innerText = "Soccer Practice Schedule";
-            practiceDlLink.setAttribute('href', 'Practice%20Schedule%20-%20Fall%202026.pdf');
-            
-            layoutCard.style.display = "block";
-            layoutTitle.innerText = "Field Layout";
-            layoutDlLink.setAttribute('href', 'Field%20Layout%20-%20Fall%202026.pdf');
-
-            btn1.innerText = "Senior Teams";
-            btn2.innerText = "Junior Teams";
-            btn3.innerText = "Mini Teams";
-        } else {
-            gameTitle.innerText = "Basketball Game Schedule";
-            gameDlLink.setAttribute('href', 'Basketball-Schedule.pdf');
-            
-            practiceCard.style.display = "none";
-            layoutCard.style.display = "none";
-
-            btn1.innerText = "Senior";
-            btn2.innerText = "Junior";
-            btn3.innerText = "Mini";
-        }
-        
-        showRoster('level1', btn1); 
-        updateDrillSection(sport);
-    }
-
-    function showRoster(level, btnElement) {
-        if(currentCategory !== 'in-town') return;
-        const btns = document.getElementsByClassName('roster-btn');
-        for (let btn of btns) { btn.classList.remove('active'); }
-        btnElement.classList.add('active');
-        const html = rosterData[currentSport][level].map(item => generateTableRow(item)).join('');
-        document.getElementById('roster-body').innerHTML = html;
-    }
-
-    function showTab(tabId) {
-        const tabs = document.getElementsByClassName('tab-content');
-        for (let tab of tabs) { tab.classList.remove('active'); }
-        const buttons = document.getElementsByClassName('sub-btn');
-        for (let btn of buttons) { btn.classList.remove('active'); }
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(buttons).find(b => b.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
-    }
-
-    window.onload = () => { showCategory('in-town'); };
-</script>
-
-</body>
-</html>
